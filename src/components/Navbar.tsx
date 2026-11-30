@@ -22,6 +22,7 @@ const NAV_ITEMS: NavItem[] = [
 export default function Navbar() {
     const pathname = usePathname();
     const [isOpen, setIsOpen] = useState(false);
+    const [openMenu, setOpenMenu] = useState<string | null>(null);
 
     return (
         <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/80 backdrop-blur-md dark:border-gray-800 dark:bg-gray-950/80">
@@ -42,25 +43,34 @@ export default function Navbar() {
                     {NAV_ITEMS.map((item) => {
                         const isActive = pathname === item.href;
                         return (
-                            <li key={item.href}>
+                            <li key={item.href} >
 
                                 {item.submenu ? (
-                                    <div className="relative group">
-                                        <Link
-                                            href={item.href}
-                                            className={`text-sm font-medium transition-colors ${isActive
+                                    <div className="relative group" onMouseEnter={() => setOpenMenu(item.href)} onMouseLeave={() => setOpenMenu(null)}>
+                                        <button
+                                            type="button"
+                                            onClick={() => setOpenMenu((current) => current === item.href ? null : item.href)}
+
+                                            aria-expanded={openMenu === item.href}
+
+                                            aria-controls={`submenu-${item.href}`}
+                                            className={`cursor-pointer text-sm font-medium transition-colors ${isActive
                                                 ? "text-blue-600 dark:text-blue-400"
                                                 : "text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
                                                 }`}
                                         >
-                                            {item.label}
-                                        </Link>
-                                        <div className="absolute left-0 top-full z-50 hidden w-48 pt-2 group-hover:block group-focus-within:block">
+                                            {item.label}<span aria-hidden="true">
+                                                {openMenu === item.href ? " ▴" : " ▾"}
+                                            </span>
+                                        </button>
+                                        <div className={`absolute left-0 top-full z-50 w-48 pt-2 ${openMenu === item.href ? "block" : "hidden"
+                                            }`}>
 
-                                            <ul className="flex flex-col rounded-md bg-white shadow-lg dark:bg-gray-800">
+                                            <ul className="flex flex-col rounded-md bg-white shadow-lg dark:bg-gray-800" id={`submenu-${item.href}`} role="menu" aria-label={item.label}>
                                                 {item.submenu.map((subItem) => (
                                                     <li key={subItem.href}>
                                                         <Link
+                                                            onClick={() => setOpenMenu(null)}
                                                             href={subItem.href}
                                                             className={`block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700`}
                                                         >
@@ -110,29 +120,31 @@ export default function Navbar() {
             </nav>
 
             {/* Mobile Dropdown Menu */}
-            {isOpen && (
-                <div className="border-t border-gray-200 bg-white px-4 pb-4 pt-2 md:hidden dark:border-gray-800 dark:bg-gray-950">
-                    <ul className="flex flex-col space-y-2">
-                        {NAV_ITEMS.map((item) => {
-                            const isActive = pathname === item.href;
-                            return (
-                                <li key={item.href}>
-                                    <Link
-                                        href={item.href}
-                                        onClick={() => setIsOpen(false)}
-                                        className={`block rounded-md px-3 py-2 text-base font-medium ${isActive
-                                            ? "bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400"
-                                            : "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
-                                            }`}
-                                    >
-                                        {item.label}
-                                    </Link>
-                                </li>
-                            );
-                        })}
-                    </ul>
-                </div>
-            )}
-        </header>
+            {
+                isOpen && (
+                    <div className="border-t border-gray-200 bg-white px-4 pb-4 pt-2 md:hidden dark:border-gray-800 dark:bg-gray-950">
+                        <ul className="flex flex-col space-y-2">
+                            {NAV_ITEMS.map((item) => {
+                                const isActive = pathname === item.href;
+                                return (
+                                    <li key={item.href}>
+                                        <Link
+                                            href={item.href}
+                                            onClick={() => setIsOpen(false)}
+                                            className={`block rounded-md px-3 py-2 text-base font-medium ${isActive
+                                                ? "bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400"
+                                                : "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
+                                                }`}
+                                        >
+                                            {item.label}
+                                        </Link>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </div>
+                )
+            }
+        </header >
     );
 }
