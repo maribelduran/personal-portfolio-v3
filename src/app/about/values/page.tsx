@@ -6,11 +6,28 @@ export default function Values() {
                 Values
             </h1>
             <p className="mt-4 max-w-2xl text-base text-gray-600 dark:text-gray-300">
-                <b>Kindness:</b> To be loving, supportive, and giving<br></br>
-                <b>Inspire:</b> To motivate and influence others to reach for their dreams<br></br>
-                <b>Health:</b> To cultivate energy, inner peace, and well-being<br></br>
-                <b>Adventure:</b> To freely travel and explore new places and ideas<br></br>
-                <b>Celebrate:</b> To remember how lucky we are to be part of this world<br></br>
+                <dl className="mt-6 space-y-4">
+                    <div>
+                        <dt className="font-bold">Kindness</dt>
+                        <dd>To be loving, supportive, and giving</dd>
+                    </div>
+                    <div>
+                        <dt className="font-bold">Inspire</dt>
+                        <dd>To motivate and influence others to reach for their dreams</dd>
+                    </div>
+                    <div>
+                        <dt className="font-bold">Health</dt>
+                        <dd>To cultivate energy, inner peace, and well-being</dd>
+                    </div>
+                    <div>
+                        <dt className="font-bold">Adventure</dt>
+                        <dd>To freely travel and explore new places and ideas</dd>
+                    </div>
+                    <div>
+                        <dt className="font-bold">Celebrate</dt>
+                        <dd>To remember how lucky we are to be part of this world</dd>
+                    </div>
+                </dl>
             </p >
         </section >
     );
