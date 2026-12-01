@@ -23,6 +23,7 @@ export default function Navbar() {
     const pathname = usePathname();
     const [isOpen, setIsOpen] = useState(false);
     const [openMenu, setOpenMenu] = useState<string | null>(null);
+    const [openMobileMenu, setOpenMobileMenu] = useState<string | null>(null);
 
     return (
         <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/80 backdrop-blur-md dark:border-gray-800 dark:bg-gray-950/80">
@@ -34,6 +35,10 @@ export default function Navbar() {
                 <Link
                     href="/"
                     className="text-lg font-bold tracking-tight text-gray-900 dark:text-white"
+                    onClick={() => {
+                        setIsOpen(false);
+                        setOpenMobileMenu(null);
+                    }}
                 >
                     MARIBEL DURAN
                 </Link>
@@ -52,7 +57,6 @@ export default function Navbar() {
                                             onClick={() => setOpenMenu((current) => current === item.href ? null : item.href)}
 
                                             aria-expanded={openMenu === item.href}
-
                                             aria-controls={`submenu-${item.href}`}
                                             className={`cursor-pointer text-sm font-medium transition-colors ${isActive
                                                 ? "text-blue-600 dark:text-blue-400"
@@ -101,7 +105,10 @@ export default function Navbar() {
                 {/* Mobile Hamburger Button */}
                 <button
                     type="button"
-                    onClick={() => setIsOpen(!isOpen)}
+                    onClick={() => {
+                        setIsOpen(!isOpen);
+                        setOpenMobileMenu(null);
+                    }}
                     aria-expanded={isOpen}
                     aria-label="Toggle navigation menu"
                     className="inline-flex items-center justify-center rounded-md p-2 text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 md:hidden dark:text-gray-200 dark:hover:bg-gray-800"
@@ -128,16 +135,55 @@ export default function Navbar() {
                                 const isActive = pathname === item.href;
                                 return (
                                     <li key={item.href}>
-                                        <Link
-                                            href={item.href}
-                                            onClick={() => setIsOpen(false)}
-                                            className={`block rounded-md px-3 py-2 text-base font-medium ${isActive
-                                                ? "bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400"
-                                                : "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
-                                                }`}
-                                        >
-                                            {item.label}
-                                        </Link>
+
+                                        {item.submenu ? (
+                                            <div className="relative">
+                                                <button
+                                                    type="button"
+                                                    aria-expanded={openMobileMenu === item.href}
+                                                    aria-controls={`mobile-submenu-${item.href}`}
+                                                    className={`block cursor-pointer w-full text-left rounded-md px-3 py-2 text-base font-medium ${isActive
+                                                        ? "bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400"
+                                                        : "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
+                                                        }`}
+                                                    onClick={() => setOpenMobileMenu((current) => current === item.href ? null : item.href)}
+                                                >
+                                                    {item.label}<span aria-hidden="true">
+                                                        {openMobileMenu === item.href ? " ▴" : " ▾"}
+                                                    </span>
+                                                </button>
+                                                <ul id={`mobile-submenu-${item.href}`} className="ml-4 mt-1 space-y-1" hidden={openMobileMenu !== item.href} aria-label={item.label}>
+                                                    {item.submenu.map((subItem) => (
+                                                        <li key={subItem.href}>
+                                                            <Link
+                                                                onClick={() => {
+                                                                    setOpenMobileMenu(null);
+                                                                    setIsOpen(false);
+                                                                }}
+                                                                href={subItem.href}
+                                                                className={`block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700`}
+                                                            >
+                                                                {subItem.label}
+                                                            </Link>
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        ) : (
+                                            <Link
+                                                href={item.href}
+                                                onClick={() => {
+                                                    setIsOpen(false);
+                                                    setOpenMobileMenu(null);
+                                                }}
+                                                className={`block rounded-md px-3 py-2 text-base font-medium ${isActive
+                                                    ? "bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400"
+                                                    : "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
+                                                    }`}
+                                            >
+                                                {item.label}
+                                            </Link>
+                                        )}
                                     </li>
                                 );
                             })}
