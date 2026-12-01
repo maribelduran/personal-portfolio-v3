@@ -111,7 +111,7 @@ export default function Navbar() {
                     }}
                     aria-expanded={isOpen}
                     aria-label="Toggle navigation menu"
-                    className="inline-flex items-center justify-center rounded-md p-2 text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 md:hidden dark:text-gray-200 dark:hover:bg-gray-800"
+                    className="cursor-pointer inline-flex items-center justify-center rounded-md p-2 text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 md:hidden dark:text-gray-200 dark:hover:bg-gray-800"
                 >
                     <span className="sr-only">Open main menu</span>
                     {isOpen ? (
