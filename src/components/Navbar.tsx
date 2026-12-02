@@ -29,7 +29,7 @@ export default function Navbar() {
         <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/80 backdrop-blur-md dark:border-gray-800 dark:bg-gray-950/80">
             <nav
                 aria-label="Main Navigation"
-                className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6"
+                className="mx-auto flex items-center justify-between px-4 py-4 sm:px-6"
             >
                 {/* Brand / Logo */}
                 <Link
