@@ -58,7 +58,7 @@ export default function Navbar() {
 
                                             aria-expanded={openMenu === item.href}
                                             aria-controls={`submenu-${item.href}`}
-                                            className={`cursor-pointer text-sm font-medium transition-colors ${isActive
+                                            className={`cursor-pointer text-base font-medium transition-colors ${isActive
                                                 ? "text-blue-600 dark:text-blue-400"
                                                 : "text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
                                                 }`}
@@ -76,7 +76,7 @@ export default function Navbar() {
                                                         <Link
                                                             onClick={() => setOpenMenu(null)}
                                                             href={subItem.href}
-                                                            className={`block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700`}
+                                                            className={`block px-4 py-2 text-base text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700`}
                                                         >
                                                             {subItem.label}
                                                         </Link>
@@ -88,7 +88,7 @@ export default function Navbar() {
                                 ) : (
                                     <Link
                                         href={item.href}
-                                        className={`text-sm font-medium transition-colors ${isActive
+                                        className={`text-base font-medium transition-colors ${isActive
                                             ? "text-blue-600 dark:text-blue-400"
                                             : "text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
                                             }`}
@@ -161,7 +161,7 @@ export default function Navbar() {
                                                                     setIsOpen(false);
                                                                 }}
                                                                 href={subItem.href}
-                                                                className={`block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700`}
+                                                                className={`block px-4 py-2 text-base text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700`}
                                                             >
                                                                 {subItem.label}
                                                             </Link>

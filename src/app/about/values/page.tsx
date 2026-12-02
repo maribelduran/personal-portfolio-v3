@@ -6,7 +6,7 @@ export default function Values() {
                 Values
             </h1>
 
-            <dl className="mt-6 space-y-4 mt-4 max-w-2xl text-base text-gray-600 dark:text-gray-300">
+            <dl className="mt-6 space-y-4 mt-4 max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-gray-300">
                 <div>
                     <dt className="font-bold">Kindness</dt>
                     <dd>To be loving, supportive, and giving</dd>
