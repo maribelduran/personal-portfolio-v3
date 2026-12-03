@@ -29,6 +29,14 @@ export default function HomePage() {
           );
         })}
       </div>
+      <section aria-labelledby="daily-quote-heading" className="mt-10 border-t border-gray-200 pt-6 text-center dark:border-gray-700 sm:mt-16">
+        <h2 id="daily-quote-heading" className="text-sm font-semibold text-blue-700">
+          Quote of the Day
+        </h2>
+        <blockquote className="mt-2 text-xl leading-relaxed text-gray-800">
+          <p>“If you can dream it, you can do it." - Walt Disney</p>
+        </blockquote>
+      </section>
     </section>
   );
 }
