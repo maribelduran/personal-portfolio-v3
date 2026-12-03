@@ -1,3 +1,6 @@
+import Image from "next/image";
+import maribelPhoto from "./Maribel.jpeg";
+
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -19,6 +22,11 @@ export default function Mission() {
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-gray-300">
                 My mission as a developer is to contribute to applications that empower and improve lives. I believe that through code we can make the world a better place by building products that empower communities. Let's change the world together!
             </p>
+            <Image
+                src={maribelPhoto}
+                alt="Portrait of Maribel Duran"
+                className="mt-8 h-auto w-full max-w-sm rounded-xl"
+            />
         </section>
     );
 }

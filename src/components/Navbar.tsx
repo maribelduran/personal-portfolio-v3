@@ -34,7 +34,7 @@ export default function Navbar() {
                 {/* Brand / Logo */}
                 <Link
                     href="/"
-                    className="text-lg font-bold tracking-tight text-gray-900 dark:text-white"
+                    className="text-xl font-bold tracking-tight text-gray-900 dark:text-white"
                     onClick={() => {
                         setIsOpen(false);
                         setOpenMobileMenu(null);
