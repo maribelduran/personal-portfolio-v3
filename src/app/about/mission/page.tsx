@@ -24,7 +24,7 @@ export default function Mission() {
             </p>
             <Image
                 src={maribelPhoto}
-                alt="Portrait of Maribel Duran"
+                alt="Maribel at the Salt Lake Flats in Utah"
                 className="mt-8 h-auto w-full max-w-sm rounded-xl"
             />
         </section>

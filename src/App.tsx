@@ -1,3 +1,7 @@
+import Image from "next/image";
+import homeImagesList from "./data/homeImages.json";
+
+
 export default function HomePage() {
   return (
     <section className="py-12">
@@ -10,6 +14,21 @@ export default function HomePage() {
       <p className="mt-4 max-w-2xl text-base text-gray-600 dark:text-gray-300">
         Welcome to my playground. A little bit of everything, always curious.
       </p>
+      <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+        {homeImagesList.map((image) => {
+          return (
+            <Image
+              key={image.img}
+              id={image.name}
+              width={500}
+              height={500}
+              src={`/images/home/${image.img}`}
+              alt={image.description ?? "Home Image"}
+              className="aspect-[3/4] w-full rounded-xl object-cover"
+            />
+          );
+        })}
+      </div>
     </section>
   );
 }
