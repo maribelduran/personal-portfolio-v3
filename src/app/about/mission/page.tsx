@@ -1,6 +1,5 @@
 import Image from "next/image";
 import maribelPhoto from "./Maribel.jpeg";
-import { missionCopy } from "./mission-copy";
 import MissionContent from "./MissionContent";
 
 import type { Metadata } from "next";
