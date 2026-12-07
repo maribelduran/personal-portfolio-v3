@@ -123,14 +123,41 @@ export default function Navbar() {
                     })}
                     {languageLink && (
                         <li>
-                            <Link
-                                href={languageLink.href}
-                                lang={languageLink.lang}
-                                hrefLang={languageLink.lang}
-                                className="block rounded-md px-3 py-2 text-base font-medium text-blue-700 hover:underline"
+                            <div
+                                role="group"
+                                aria-label="English / Español"
+                                className="inline-flex rounded-full border border-blue-700 p-0.5"
                             >
-                                {languageLink.label}
-                            </Link>
+                                {(["en", "es"] as const).map((lang) => {
+                                    const isCurrent = lang !== languageLink.lang;
+                                    const label = lang === "en" ? "English" : "Español";
+                                    const segmentClass =
+                                        "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-sm font-semibold";
+
+                                    return isCurrent ? (
+                                        <span
+                                            key={lang}
+                                            lang={lang}
+                                            aria-current="true"
+                                            aria-label={label}
+                                            className={`${segmentClass} bg-blue-700 text-white`}
+                                        >
+                                            {lang.toUpperCase()}
+                                        </span>
+                                    ) : (
+                                        <Link
+                                            key={lang}
+                                            href={languageLink.href}
+                                            lang={lang}
+                                            hrefLang={lang}
+                                            aria-label={label}
+                                            className={`${segmentClass} text-blue-700 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700`}
+                                        >
+                                            {lang.toUpperCase()}
+                                        </Link>
+                                    );
+                                })}
+                            </div>
                         </li>
                     )}
                 </ul>
@@ -222,18 +249,45 @@ export default function Navbar() {
                             })}
                             {languageLink && (
                                 <li>
-                                    <Link
-                                        href={languageLink.href}
-                                        lang={languageLink.lang}
-                                        hrefLang={languageLink.lang}
-                                        className="block rounded-md px-3 py-2 text-base font-medium text-blue-700 hover:underline"
-                                        onClick={() => {
-                                            setIsOpen(false);
-                                            setOpenMobileMenu(null);
-                                        }}
+                                    <div
+                                        role="group"
+                                        aria-label="English / Español"
+                                        className="inline-flex rounded-full border border-blue-700 p-0.5"
                                     >
-                                        {languageLink.label}
-                                    </Link>
+                                        {(["en", "es"] as const).map((lang) => {
+                                            const isCurrent = lang !== languageLink.lang;
+                                            const label = lang === "en" ? "English" : "Español";
+                                            const segmentClass =
+                                                "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-sm font-semibold";
+
+                                            return isCurrent ? (
+                                                <span
+                                                    key={lang}
+                                                    lang={lang}
+                                                    aria-current="true"
+                                                    aria-label={label}
+                                                    className={`${segmentClass} bg-blue-700 text-white`}
+                                                >
+                                                    {lang.toUpperCase()}
+                                                </span>
+                                            ) : (
+                                                <Link
+                                                    key={lang}
+                                                    href={languageLink.href}
+                                                    lang={lang}
+                                                    hrefLang={lang}
+                                                    aria-label={label}
+                                                    onClick={() => {
+                                                        setIsOpen(false);
+                                                        setOpenMobileMenu(null);
+                                                    }}
+                                                    className={`${segmentClass} text-blue-700 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700`}
+                                                >
+                                                    {lang.toUpperCase()}
+                                                </Link>
+                                            );
+                                        })}
+                                    </div>
                                 </li>
                             )}
                         </ul>
