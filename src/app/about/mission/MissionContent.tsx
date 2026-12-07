@@ -11,15 +11,6 @@ export default function MissionContent({ locale, }: { locale: keyof typeof missi
             <h1 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
                 {copy.title}
             </h1>
-            {locale === "en" ? (
-                <Link href="/es/about/mission" lang="es" className="text-blue-700 underline">
-                    Leer en español
-                </Link>
-            ) : (
-                <Link href="/about/mission" lang="en" className="text-blue-700 underline">
-                    Read in English
-                </Link>
-            )}
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-gray-300">
                 {copy.intro}
             </p>

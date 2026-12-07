@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+
 interface NavItem {
     label: string;
     href: string;
@@ -19,8 +20,28 @@ const NAV_ITEMS: NavItem[] = [
     { label: "Contact", href: "/contact" },
 ];
 
+
+
 export default function Navbar() {
     const pathname = usePathname();
+    const languageLinks: Partial<
+        Record<string, { href: string; lang: "en" | "es"; label: string }>
+    > = {
+        "/about/mission": {
+            href: "/es/about/mission", lang: "es", label: "Español",
+        },
+        "/es/about/mission": {
+            href: "/about/mission", lang: "en", label: "English",
+        },
+        "/about/values": {
+            href: "/es/about/values", lang: "es", label: "Español",
+        },
+        "/es/about/values": {
+            href: "/about/values", lang: "en", label: "English",
+        },
+    };
+
+    const languageLink = languageLinks[pathname];
     const [isOpen, setIsOpen] = useState(false);
     const [openMenu, setOpenMenu] = useState<string | null>(null);
     const [openMobileMenu, setOpenMobileMenu] = useState<string | null>(null);
@@ -100,6 +121,18 @@ export default function Navbar() {
                             </li>
                         );
                     })}
+                    {languageLink && (
+                        <li>
+                            <Link
+                                href={languageLink.href}
+                                lang={languageLink.lang}
+                                hrefLang={languageLink.lang}
+                                className="block rounded-md px-3 py-2 text-base font-medium text-blue-700 hover:underline"
+                            >
+                                {languageLink.label}
+                            </Link>
+                        </li>
+                    )}
                 </ul>
 
                 {/* Mobile Hamburger Button */}
@@ -187,6 +220,22 @@ export default function Navbar() {
                                     </li>
                                 );
                             })}
+                            {languageLink && (
+                                <li>
+                                    <Link
+                                        href={languageLink.href}
+                                        lang={languageLink.lang}
+                                        hrefLang={languageLink.lang}
+                                        className="block rounded-md px-3 py-2 text-base font-medium text-blue-700 hover:underline"
+                                        onClick={() => {
+                                            setIsOpen(false);
+                                            setOpenMobileMenu(null);
+                                        }}
+                                    >
+                                        {languageLink.label}
+                                    </Link>
+                                </li>
+                            )}
                         </ul>
                     </div>
                 )

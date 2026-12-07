@@ -9,15 +9,6 @@ export default function ValuesContent({ locale, }: { locale: keyof typeof values
             <h1 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
                 {copy.title}
             </h1>
-            {locale === "en" ? (
-                <Link href="/es/about/values" lang="es" className="text-blue-700 underline">
-                    Leer en español
-                </Link>
-            ) : (
-                <Link href="/about/values" lang="en" className="text-blue-700 underline">
-                    Read in English
-                </Link>
-            )}
 
             <dl className="mt-6 space-y-4 mt-4 max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-gray-300">
                 <div>
