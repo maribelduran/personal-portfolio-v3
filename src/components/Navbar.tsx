@@ -46,6 +46,16 @@ export default function Navbar() {
     const [openMenu, setOpenMenu] = useState<string | null>(null);
     const [openMobileMenu, setOpenMobileMenu] = useState<string | null>(null);
 
+    const isSpanish = pathname === "/es" || pathname.startsWith("/es/");
+
+    function localizedHref(englishHref: string) {
+        const translation = languageLinks[englishHref];
+
+        return isSpanish && translation?.lang === "es"
+            ? translation.href
+            : englishHref;
+    }
+
     return (
         <header className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/80 backdrop-blur-md dark:border-gray-800 dark:bg-gray-950/80">
             <nav
@@ -96,7 +106,7 @@ export default function Navbar() {
                                                     <li key={subItem.href}>
                                                         <Link
                                                             onClick={() => setOpenMenu(null)}
-                                                            href={subItem.href}
+                                                            href={localizedHref(subItem.href)}
                                                             className={`block px-4 py-2 text-base text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700`}
                                                         >
                                                             {subItem.label}
@@ -108,7 +118,7 @@ export default function Navbar() {
                                     </div>
                                 ) : (
                                     <Link
-                                        href={item.href}
+                                        href={localizedHref(item.href)}
                                         className={`text-base font-medium transition-colors ${isActive
                                             ? "text-blue-600 dark:text-blue-400"
                                             : "text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
@@ -220,7 +230,7 @@ export default function Navbar() {
                                                                     setOpenMobileMenu(null);
                                                                     setIsOpen(false);
                                                                 }}
-                                                                href={subItem.href}
+                                                                href={localizedHref(subItem.href)}
                                                                 className={`block px-4 py-2 text-base text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700`}
                                                             >
                                                                 {subItem.label}
@@ -231,7 +241,7 @@ export default function Navbar() {
                                             </div>
                                         ) : (
                                             <Link
-                                                href={item.href}
+                                                href={localizedHref(item.href)}
                                                 onClick={() => {
                                                     setIsOpen(false);
                                                     setOpenMobileMenu(null);
@@ -275,7 +285,6 @@ export default function Navbar() {
                                                     key={lang}
                                                     href={languageLink.href}
                                                     lang={lang}
-                                                    hrefLang={lang}
                                                     aria-label={label}
                                                     onClick={() => {
                                                         setIsOpen(false);
