@@ -1,10 +1,28 @@
 export const valuesCopy = {
     en: {
         title: "Values",
-
+        value1: "Kindness",
+        value2: "Inspire",
+        value3: "Health",
+        value4: "Adventure",
+        value5: "Celebrate",
+        value1Description: "To be loving, supportive, and giving",
+        value2Description: "To motivate and influence others to reach for their dreams",
+        value3Description: "To cultivate energy, inner peace, and well-being",
+        value4Description: "To freely travel and explore new places and ideas",
+        value5Description: "To remember how lucky we are to be part of this world",
     },
     es: {
         title: "Valores",
-
+        value1: "Amabilidad",
+        value2: "Inspirar",
+        value3: "Salud",
+        value4: "Aventura",
+        value5: "Celebrar",
+        value1Description: "Ser amoroso, solidario y generoso",
+        value2Description: "Motivar e influir en otros para que alcancen sus sueños",
+        value3Description: "Cultivar energía, paz interior y bienestar",
+        value4Description: "Viajar y explorar libremente nuevos lugares e ideas",
+        value5Description: "Recordar lo afortunados que somos de ser parte de este mundo",
     },
 };

@@ -12,24 +12,24 @@ export default function ValuesContent({ locale, }: { locale: keyof typeof values
 
             <dl className="mt-6 space-y-4 mt-4 max-w-2xl text-lg leading-relaxed text-gray-600 dark:text-gray-300">
                 <div>
-                    <dt className="font-bold">Kindness</dt>
-                    <dd>To be loving, supportive, and giving</dd>
+                    <dt className="font-bold">{copy.value1}</dt>
+                    <dd>{copy.value1Description}</dd>
                 </div>
                 <div>
-                    <dt className="font-bold">Inspire</dt>
-                    <dd>To motivate and influence others to reach for their dreams</dd>
+                    <dt className="font-bold">{copy.value2}</dt>
+                    <dd>{copy.value2Description}</dd>
                 </div>
                 <div>
-                    <dt className="font-bold">Health</dt>
-                    <dd>To cultivate energy, inner peace, and well-being</dd>
+                    <dt className="font-bold">{copy.value3}</dt>
+                    <dd>{copy.value3Description}</dd>
                 </div>
                 <div>
-                    <dt className="font-bold">Adventure</dt>
-                    <dd>To freely travel and explore new places and ideas</dd>
+                    <dt className="font-bold">{copy.value4}</dt>
+                    <dd>{copy.value4Description}</dd>
                 </div>
                 <div>
-                    <dt className="font-bold">Celebrate</dt>
-                    <dd>To remember how lucky we are to be part of this world</dd>
+                    <dt className="font-bold">{copy.value5}</dt>
+                    <dd>{copy.value5Description}</dd>
                 </div>
             </dl>
 
