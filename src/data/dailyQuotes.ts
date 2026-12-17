@@ -56,4 +56,28 @@ export const dailyQuotes: Quote[] = [
             es: "Esta es tu vida. Haz lo que amas, y hazlo a menudo.",
         },
     },
+    {
+        id: 7,
+        author: "Unknown",
+        quote: {
+            en: "The only way to do great work is to love what you do.",
+            es: "La única manera de hacer un gran trabajo es amar lo que haces.",
+        },
+    },
+    {
+        id: 8,
+        author: "Unknown",
+        quote: {
+            en: "Believe you can and you're halfway there.",
+            es: "Cree que puedes y ya estás a la mitad del camino.",
+        },
+    },
+    {
+        id: 9,
+        author: "Unknown",
+        quote: {
+            en: "The struggle you're in today is developing the strength you need for tomorrow.",
+            es: "La lucha en la que estás hoy está desarrollando la fuerza que necesitas para mañana.",
+        },
+    }
 ]

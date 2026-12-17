@@ -27,6 +27,12 @@ export default function Navbar() {
     const languageLinks: Partial<
         Record<string, { href: string; lang: "en" | "es"; label: string }>
     > = {
+        "/": {
+            href: "/es", lang: "es", label: "Español",
+        },
+        "/es": {
+            href: "/", lang: "en", label: "English",
+        },
         "/about/mission": {
             href: "/es/about/mission", lang: "es", label: "Español",
         },
